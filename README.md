@@ -1,89 +1,91 @@
-# Betriebe-API – Beispiele
+# Business API – Examples
 
-Beispielcode für die **[ainea Betriebe-API](https://ainea.org/de/)**: Handwerker, Anwälte, Ärzte und
-andere Dienstleister in Europa und Nordamerika im Umkreis eines Ortes finden. Mit Adresse, Telefon, E-Mail
-und Website, für Websites, Apps und KI-Bots.
+🇬🇧 **English** · 🇩🇪 [Deutsch](README.de.md)
+
+Example code for the **[ainea Business API](https://ainea.org/)**: find tradespeople, lawyers, doctors and other
+service providers near any location in Europe and North America – with address, phone, email and website. For
+websites, apps and AI agents.
 
 ```bash
-curl "https://api.ainea.org/suche?taetigkeit=Elektriker&ort=Regensburg"
+curl "https://api.ainea.org/suche?taetigkeit=electrician&ort=Manchester"
 ```
 
-Sie brauchen keinen Schlüssel und keine Registrierung. Die vollständige Dokumentation finden Sie unter **https://ainea.org/de/** (English: https://ainea.org,
-Español: https://ainea.org/es/, Français: https://ainea.org/fr/), die technische OpenAPI-Referenz unter
+No key and no sign-up needed. Full documentation: **https://ainea.org** (Deutsch: https://ainea.org/de/,
+Español: https://ainea.org/es/, Français: https://ainea.org/fr/); technical OpenAPI reference:
 https://api.ainea.org/docs.
 
-## Inhalt
+> **Note:** parameter and field names of the API are German (`taetigkeit` = activity, `ort` = place,
+> `anzahl` = number of results, `umkreis_km` = radius). Search terms work in English, German, French, Spanish,
+> Italian, Dutch and Polish (e.g. `plumber`, `Klempner`, `plombier`). Categories are returned with German names.
 
-| Ordner | Was | Technik |
+## Contents
+
+| Folder | What | Technology |
 |---|---|---|
-| [`examples/find-my-lawyer`](examples/find-my-lawyer) | Komplette Anwaltssuche nach Rechtsgebiet und Ort, mit Standortfreigabe | HTML + JavaScript, ohne Server |
-| [`examples/notdienst`](examples/notdienst) | Notdienst-Finder: Schlüsseldienst, Rohrbruch, Elektriker, Abschleppdienst | eine HTML-Datei |
-| [`examples/python`](examples/python) | Client-Bibliothek, Kommandozeilen-Suche, Backend mit Cache, Claude-Chatbot | Python 3.9+ |
-| [`examples/javascript`](examples/javascript) | Suche mit Node.js | Node 18+, ohne Pakete |
-| [`examples/curl`](examples/curl) | Alle Aufrufe zum Ausprobieren | Bash + curl |
+| [`examples/find-my-lawyer`](examples/find-my-lawyer) | Complete lawyer search by practice area and location, with location sharing | HTML + JavaScript, no server |
+| [`examples/notdienst`](examples/notdienst) | Emergency finder: locksmith, burst pipe, electrician, towing | single HTML file |
+| [`examples/python`](examples/python) | Client library, command-line search, backend with cache, Claude chatbot | Python 3.9+ |
+| [`examples/javascript`](examples/javascript) | Search with Node.js | Node 18+, no packages |
+| [`examples/curl`](examples/curl) | All requests to try out | Bash + curl |
 
-## Schnellstart
+The example UIs and code comments are in German; the API calls work the same in any language.
 
-**Browser-Beispiele:** `examples/find-my-lawyer/index.html` einfach im Browser öffnen oder per GitHub Pages
-veröffentlichen.
+## Quick start
+
+**Browser examples:** simply open `examples/find-my-lawyer/index.html` in your browser or publish it via
+GitHub Pages.
 
 **Python:**
 ```bash
 cd examples/python
 pip install -r requirements.txt
-python suche.py "Anwalt Mietrecht" "Köln" --anzahl 5
+python suche.py "tenancy lawyer" "Cologne" --anzahl 5
 ```
 
 **Node.js:**
 ```bash
-node examples/javascript/suche.mjs "Dachdecker" "Regensburg" 3
+node examples/javascript/suche.mjs "roofer" "Regensburg" 3
 ```
 
-**Claude-Chatbot:**
+**Claude chatbot:**
 ```bash
 cd examples/python
 export ANTHROPIC_API_KEY=...
 python chatbot_claude.py
 ```
 
-## API in Kürze
+## API at a glance
 
-| Endpunkt | Zweck |
+| Endpoint | Purpose |
 |---|---|
-| `GET /suche?taetigkeit=…&ort=…` | Betriebe im Umkreis. Optional: `anzahl` (1–10, Standard 1), `umkreis_km` (Standard 30), `land`, `lat`/`lon` |
-| `GET /betrieb/{id}` | Details zu einem Betrieb, inklusive Koordinaten |
-| `GET /kategorien` | die 59 suchbaren Tätigkeiten |
-| `POST /mcp` | MCP-Server für Claude und andere Agenten |
-| `GET /openapi.json` | OpenAPI-Schema, z. B. für ChatGPT-GPT-Actions |
+| `GET /suche?taetigkeit=…&ort=…` | Businesses nearby. Optional: `anzahl` (1–10, default 1), `umkreis_km` (default 30), `land`, `lat`/`lon` |
+| `GET /betrieb/{id}` | Details of a business, including coordinates |
+| `GET /kategorien` | the 59 searchable activities |
+| `POST /mcp` | MCP server for Claude and other agents |
+| `GET /openapi.json` | OpenAPI schema, e.g. for ChatGPT GPT actions |
 
-Bei einem mehrdeutigen Ort (z. B. „Springfield“) kommen statt Treffern `kandidaten` zurück. Suchen Sie dann
-erneut mit dem Wert aus `angabe`, z. B. `Springfield, US-IL`.
+If a place is ambiguous (e.g. “Springfield”), the response contains `kandidaten` (candidates) instead of results.
+Search again with the value of `angabe`, e.g. `Springfield, US-IL`.
 
-## Limits und Fair Use
+## Limits and fair use
 
-Die API ist öffentlich und kostenlos. Damit sie es bleibt, gelten pro IP-Adresse höchstens **3 Abrufe pro Minute,
-10 pro Stunde und 30 pro Tag**. Gezählt werden nur Abrufe, die Betriebsdaten liefern. Beim Überschreiten
-antwortet die API mit HTTP 429 und dem Header `Retry-After`.
+The API is public and free. To keep it that way, each IP address may make at most **3 requests per minute,
+10 per hour and 30 per day**. Only requests that return business data are counted. When exceeded, the API
+responds with HTTP 429 and a `Retry-After` header.
 
-- **Plattformen:** Rufen Sie die API am besten direkt aus dem Browser Ihrer Nutzer auf (CORS ist freigeschaltet).
-  Dann hat jeder Besucher sein eigenes Kontingent. Für Server-zu-Server-Nutzung vergeben wir auf Anfrage einen
-  API-Schlüssel (Header `X-API-Key`).
-- **Zwischenspeichern** von Ergebnissen für einige Stunden ist ausdrücklich erwünscht.
-- **Nicht erlaubt** sind das systematische Auslesen der Daten, der Aufbau von Adresslisten und unverlangte
-  Werbung an die gefundenen Kontakte.
+- **Platforms:** ideally call the API directly from your users’ browsers (CORS is enabled) – then every visitor has
+  their own quota. For server-to-server use we issue an API key on request (header `X-API-Key`).
+- **Caching** results for a few hours is explicitly welcome.
+- **Not allowed:** systematic harvesting of the data, building address lists and sending unsolicited advertising to
+  the contacts found.
 
-## Daten und Hinweise
+## Data and disclaimer
 
-Datenquelle: öffentliche Informationen und Websites der Unternehmen. Alle Angaben sind ohne Gewähr. Die Sortierung ist keine Empfehlung und keine
-Qualitätsbewertung. Es gelten die Nutzungsbedingungen und der Haftungsausschluss der API (siehe Dokumentation).
+Data source: public information and company websites. All information is provided without warranty. The ranking is
+neither a recommendation nor a quality rating. The API’s
+[terms of use and disclaimer](https://ainea.org/nutzungsbedingungen.html) apply (German, legally binding).
 
-## Lizenz
+## License
 
-Der Beispielcode in diesem Repository steht unter der [MIT-Lizenz](LICENSE). Für die über die API abgerufenen
-Daten gelten die oben genannten Bedingungen.
-
----
-
-*English:* Example code for the ainea business search API (tradespeople, lawyers, doctors and other services
-across Europe and North America). Search terms work in many languages (e.g. `plumber`, `idraulico`).
-Docs: https://ainea.org (API reference: https://api.ainea.org/docs)
+The example code in this repository is licensed under the [MIT License](LICENSE). The data retrieved via the API is
+subject to the terms mentioned above.

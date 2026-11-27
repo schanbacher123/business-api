@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>findMyLawyer – Anwalt in Ihrer Nähe finden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">find<b>My</b>Lawyer</div>
+  <p>Die passende Kanzlei für Ihr Rechtsgebiet – in Ihrer Nähe.</p>
+</header>
+
+<main>
+  <form id="suche" class="suchfeld">
+    <label>Rechtsgebiet
+      <select id="rechtsgebiet"></select>
+    </label>
+    <label>Ort oder PLZ
+      <input id="ort" placeholder="z. B. Köln, 80331, Wien" required maxlength="100">
+    </label>
+    <label>Umkreis
+      <select id="umkreis"><option value="10">10 km</option><option value="30" selected>30 km</option><option value="60">60 km</option></select>
+    </label>
+    <button type="submit">Kanzleien finden</button>
+  </form>
+  <button id="standort" class="link">📍 Meinen Standort verwenden</button>
+
+  <div id="status" aria-live="polite"></div>
+  <div id="ergebnisse"></div>
+
+  <p class="hinweis">Die Reihenfolge berücksichtigt Entfernung und öffentlich verfügbare Angaben der Kanzleien.
+    Sie ist keine Bewertung der anwaltlichen Leistung. Angaben ohne Gewähr.</p>
+</main>
+
+<footer>
+  Daten: <a href="https://api.ainea.org">ainea Betriebe-API</a> · öffentliche Informationen und Websites der Unternehmen
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

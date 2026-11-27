@@ -1,0 +1,6 @@
+requests>=2.31
+# nur fuer backend_mit_cache.py:
+fastapi>=0.110
+uvicorn>=0.29
+# nur fuer chatbot_claude.py:
+anthropic>=0.40

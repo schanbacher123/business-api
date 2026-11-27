@@ -1,0 +1,28 @@
+:root { --blau: #1f3a5f; --gold: #b8892f; --grau: #5d6670; --linie: #e2e5ea; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2430; background: #f6f7f9; }
+header { background: var(--blau); color: #fff; padding: 36px 20px 64px; text-align: center; }
+header p { margin: 6px 0 0; opacity: .85; }
+.logo { font-size: 2rem; letter-spacing: -.02em; }
+.logo b { color: var(--gold); }
+main { max-width: 860px; margin: -40px auto 40px; padding: 0 16px; }
+.suchfeld { display: grid; grid-template-columns: 1.4fr 1.4fr .8fr auto; gap: 12px; align-items: end;
+  background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 6px 24px rgba(20, 30, 50, .12); }
+label { font-size: .8rem; font-weight: 600; color: var(--grau); display: flex; flex-direction: column; gap: 4px; }
+input, select { font: inherit; height: 42px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
+button[type=submit] { font: inherit; font-weight: 600; height: 42px; background: var(--gold); color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; cursor: pointer; }
+button[disabled] { opacity: .6; cursor: wait; }
+.link { background: none; border: 0; color: var(--blau); cursor: pointer; margin: 10px 4px; font: inherit; font-size: .9rem; }
+#status { margin: 14px 4px; color: var(--grau); }
+.kanzlei { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+.kanzlei h3 { margin: 0 0 2px; font-size: 1.1rem; color: var(--blau); }
+.kanzlei .unter { color: var(--grau); font-size: .9rem; }
+.kontakt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kontakt a { text-decoration: none; font-size: .9rem; border: 1px solid var(--linie); border-radius: 99px; padding: 5px 12px; color: var(--blau); }
+.kontakt a:hover { border-color: var(--blau); }
+.auswahl button { margin: 6px 6px 0 0; font: inherit; border: 1px solid var(--blau); background: #fff; color: var(--blau); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+.fehler { background: #fff4e5; border-left: 3px solid var(--gold); padding: 10px 14px; border-radius: 0 8px 8px 0; }
+.hinweis { font-size: .82rem; color: var(--grau); margin-top: 24px; }
+footer { text-align: center; font-size: .8rem; color: var(--grau); padding: 20px; }
+footer a { color: inherit; }
+@media (max-width: 680px) { .suchfeld { grid-template-columns: 1fr; } }
