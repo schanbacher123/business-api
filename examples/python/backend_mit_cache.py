@@ -70,4 +70,4 @@ def kanzleien(rechtsgebiet: str = Query(...), ort: str = Query(..., max_length=1
                             headers={"Retry-After": str(e.sekunden)})
     except BetriebeAPIFehler as e:
         raise HTTPException(404, str(e))
-    return {"ort": antwort["ort"], "kanzleien": antwort["betriebe"]}
+    return {"ort": antwort["location"], "kanzleien": antwort["businesses"]}

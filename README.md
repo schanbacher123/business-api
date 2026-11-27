@@ -7,17 +7,17 @@ service providers near any location in Europe and North America – with address
 websites, apps and AI agents.
 
 ```bash
-curl "https://api.ainea.org/suche?taetigkeit=electrician&ort=Manchester"
-curl -G "https://api.ainea.org/firma" --data-urlencode "name=SPL Rechtsanwälte"
+curl "https://api.ainea.org/search?activity=electrician&location=Manchester"
+curl -G "https://api.ainea.org/company" --data-urlencode "name=SPL Rechtsanwälte"
 ```
 
 No key and no sign-up needed. Full documentation: **https://ainea.org** (Deutsch: https://ainea.org/de/,
 Español: https://ainea.org/es/, Français: https://ainea.org/fr/); technical OpenAPI reference:
 https://api.ainea.org/docs.
 
-> **Note:** parameter and field names of the API are German (`taetigkeit` = activity, `ort` = place,
-> `anzahl` = number of results, `umkreis_km` = radius). Search terms work in English, German, French, Spanish,
-> Italian, Dutch and Polish (e.g. `plumber`, `Klempner`, `plombier`). Categories are returned with German names.
+> **Note:** search terms work in English, German, French, Spanish, Italian, Dutch and Polish (e.g. `plumber`,
+> `Klempner`, `plombier`). The former German endpoints (`/suche`, `/firma`, `/betrieb`, `/kategorien`) still work
+> for existing integrations.
 
 ## Contents
 
@@ -59,15 +59,15 @@ python chatbot_claude.py
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /suche?taetigkeit=…&ort=…` | Businesses nearby. Optional: `anzahl` (1–10, default 1), `umkreis_km` (default 30), `land`, `lat`/`lon` |
-| `GET /firma?name=…` | Find a specific business by name or website (optional `ort`; tolerates typos) |
-| `GET /betrieb/{id}` | Details of a business, including coordinates |
-| `GET /kategorien` | the 60 searchable activities |
+| `GET /search?activity=…&location=…` | Businesses nearby. Optional: `limit` (1–10, default 1), `radius_km` (default 30), `country`, `lat`/`lon` |
+| `GET /company?name=…` | Find a specific business by name or website (optional `location`; tolerates typos) |
+| `GET /business/{id}` | Details of a business, including coordinates |
+| `GET /categories` | the 60 searchable activities |
 | `POST /mcp` | MCP server for Claude and other agents |
 | `GET /openapi.json` | OpenAPI schema, e.g. for ChatGPT GPT actions |
 
-If a place is ambiguous (e.g. “Springfield”), the response contains `kandidaten` (candidates) instead of results.
-Search again with the value of `angabe`, e.g. `Springfield, US-IL`.
+If a place is ambiguous (e.g. “Springfield”), the response contains `candidates` instead of results.
+Search again with the value of `location_query`, e.g. `Springfield, US-IL`.
 
 ## Limits and fair use
 

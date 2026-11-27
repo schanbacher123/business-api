@@ -42,16 +42,16 @@
     status("Standort wird ermittelt …");
     navigator.geolocation.getCurrentPosition(async p => {
       status("Suche läuft …");
-      const url = new URL("/suche", API);
-      url.search = new URLSearchParams({ taetigkeit: b.dataset.t, lat: p.coords.latitude.toFixed(4),
-                                         lon: p.coords.longitude.toFixed(4), anzahl: 3, umkreis_km: 25 });
+      const url = new URL("/search", API);
+      url.search = new URLSearchParams({ activity: b.dataset.t, lat: p.coords.latitude.toFixed(4),
+                                         lon: p.coords.longitude.toFixed(4), limit: 3, radius_km: 25 });
       try {
         const d = await (await fetch(url)).json();
-        if (d.fehler) return status(d.fehler);
-        status(d.betriebe.length ? `${b.dataset.t} – nächstgelegene Betriebe:` : "Leider nichts in der Nähe gefunden.");
-        document.getElementById("liste").innerHTML = d.betriebe.map(x => `
-          <div class="treffer"><b>${esc(x.name)}</b><span>${x.entfernung_km} km · ${esc(x.adresse)}</span>
-          ${x.telefon ? `<a class="anrufen" href="tel:${esc(x.telefon.replace(/[^+\d]/g, ""))}">Anrufen: ${esc(x.telefon)}</a>` : ""}
+        if (d.error) return status(d.error);
+        status(d.businesses.length ? `${b.dataset.t} – nächstgelegene Betriebe:` : "Leider nichts in der Nähe gefunden.");
+        document.getElementById("liste").innerHTML = d.businesses.map(x => `
+          <div class="treffer"><b>${esc(x.name)}</b><span>${x.distance_km} km · ${esc(x.address)}</span>
+          ${x.phone ? `<a class="anrufen" href="tel:${esc(x.phone.replace(/[^+\d]/g, ""))}">Anrufen: ${esc(x.phone)}</a>` : ""}
           </div>`).join("");
       } catch (e) { status("API nicht erreichbar."); }
     }, () => status("Ohne Standortfreigabe geht es leider nicht."), { timeout: 10000 });

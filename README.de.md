@@ -7,8 +7,8 @@ andere Dienstleister in Europa und Nordamerika im Umkreis eines Ortes finden. Mi
 und Website, für Websites, Apps und KI-Bots.
 
 ```bash
-curl "https://api.ainea.org/suche?taetigkeit=Elektriker&ort=Regensburg"
-curl -G "https://api.ainea.org/firma" --data-urlencode "name=SPL Rechtsanwälte"
+curl "https://api.ainea.org/search?activity=Elektriker&location=Regensburg"
+curl -G "https://api.ainea.org/company" --data-urlencode "name=SPL Rechtsanwälte"
 ```
 
 Sie brauchen keinen Schlüssel und keine Registrierung. Die vollständige Dokumentation finden Sie unter **https://ainea.org/de/** (English: https://ainea.org,
@@ -53,15 +53,18 @@ python chatbot_claude.py
 
 | Endpunkt | Zweck |
 |---|---|
-| `GET /suche?taetigkeit=…&ort=…` | Betriebe im Umkreis. Optional: `anzahl` (1–10, Standard 1), `umkreis_km` (Standard 30), `land`, `lat`/`lon` |
-| `GET /firma?name=…` | Bestimmten Betrieb über Namen oder Website finden (optional `ort`; toleriert Tippfehler) |
-| `GET /betrieb/{id}` | Details zu einem Betrieb, inklusive Koordinaten |
-| `GET /kategorien` | die 60 suchbaren Tätigkeiten |
+| `GET /search?activity=…&location=…` | Betriebe im Umkreis. Optional: `limit` (1–10, Standard 1), `radius_km` (Standard 30), `country`, `lat`/`lon` |
+| `GET /company?name=…` | Bestimmten Betrieb über Namen oder Website finden (optional `location`; toleriert Tippfehler) |
+| `GET /business/{id}` | Details zu einem Betrieb, inklusive Koordinaten |
+| `GET /categories` | die 60 suchbaren Tätigkeiten |
 | `POST /mcp` | MCP-Server für Claude und andere Agenten |
 | `GET /openapi.json` | OpenAPI-Schema, z. B. für ChatGPT-GPT-Actions |
 
-Bei einem mehrdeutigen Ort (z. B. „Springfield“) kommen statt Treffern `kandidaten` zurück. Suchen Sie dann
-erneut mit dem Wert aus `angabe`, z. B. `Springfield, US-IL`.
+Parameter, Felder und Meldungen sind englisch. Die früheren deutschen Endpunkte (`/suche`, `/firma`, `/betrieb`,
+`/kategorien`) funktionieren für bestehende Integrationen weiterhin.
+
+Bei einem mehrdeutigen Ort (z. B. „Springfield“) kommen statt Treffern `candidates` zurück. Suchen Sie dann
+erneut mit dem Wert aus `location_query`, z. B. `Springfield, US-IL`.
 
 ## Limits und Fair Use
 

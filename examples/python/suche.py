@@ -34,14 +34,14 @@ def main():
             print(f"{e}  (wieder moeglich in {e.sekunden} s)")
             return
 
-    print(f"\n{antwort['taetigkeit']} · {antwort['ort']} · {antwort['umkreis_km']} km"
-          + (" (Umkreis erweitert)" if antwort.get("umkreis_erweitert") else ""))
-    if not antwort["betriebe"]:
+    print(f"\n{antwort['activity']} · {antwort['location']} · {antwort['radius_km']} km"
+          + (" (Umkreis erweitert)" if antwort.get("radius_extended") else ""))
+    if not antwort["businesses"]:
         print("Keine Treffer.")
-    for b in antwort["betriebe"]:
-        print(f"\n  {b['name']}  ({b['entfernung_km']} km)")
-        print(f"  {b.get('adresse', '')}")
-        for feld in ("telefon", "email", "website"):
+    for b in antwort["businesses"]:
+        print(f"\n  {b['name']}  ({b['distance_km']} km)")
+        print(f"  {b.get('address', '')}")
+        for feld in ("phone", "email", "website"):
             if b.get(feld):
                 print(f"  {feld:8} {b[feld]}")
     if api.verbleibend is not None:

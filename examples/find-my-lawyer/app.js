@@ -25,19 +25,19 @@ for (const [wert, text] of Object.entries(RECHTSGEBIETE)) $("rechtsgebiet").add(
 let koordinaten = null;   // gesetzt, wenn der Nutzer seinen Standort freigibt
 
 async function sucheKanzleien({ ort, lat, lon }) {
-  const params = { taetigkeit: $("rechtsgebiet").value, anzahl: 10, umkreis_km: $("umkreis").value };
-  if (lat != null) Object.assign(params, { lat, lon }); else params.ort = ort;
-  const url = new URL("/suche", API);
+  const params = { activity: $("rechtsgebiet").value, limit: 10, radius_km: $("umkreis").value };
+  if (lat != null) Object.assign(params, { lat, lon }); else params.location = ort;
+  const url = new URL("/search", API);
   url.search = new URLSearchParams(params);
 
   const antwort = await fetch(url);
   const daten = await antwort.json();
   if (antwort.status === 429) {
-    throw new Error(`Zu viele Suchen in kurzer Zeit. ${daten.fehler ?? ""}`);
+    throw new Error(`Zu viele Suchen in kurzer Zeit. ${daten.error ?? ""}`);
   }
-  if (daten.kandidaten) return { auswahl: daten.kandidaten.map(k => k.angabe), meldung: daten.fehler };
-  if (daten.fehler) throw new Error(daten.fehler);
-  return { kanzleien: daten.betriebe, ort: daten.ort, umkreis: daten.umkreis_km, erweitert: daten.umkreis_erweitert };
+  if (daten.candidates) return { auswahl: daten.candidates.map(k => k.location_query), meldung: daten.error };
+  if (daten.error) throw new Error(daten.error);
+  return { kanzleien: daten.businesses, ort: daten.location, umkreis: daten.radius_km, erweitert: daten.radius_extended };
 }
 
 function zeigeKanzleien(erg) {
@@ -48,9 +48,9 @@ function zeigeKanzleien(erg) {
     const web = sichereUrl(k.website);
     return `<article class="kanzlei">
       <h3>${esc(k.name)}</h3>
-      <div class="unter">${esc(k.beruf)} · ${k.entfernung_km} km · ${esc(k.adresse)}</div>
+      <div class="unter">${esc(RECHTSGEBIETE[$("rechtsgebiet").value] ?? k.category)} · ${k.distance_km} km · ${esc(k.address)}</div>
       <div class="kontakt">
-        ${k.telefon ? `<a href="tel:${esc(k.telefon.replace(/[^+\d]/g, ""))}">☎ ${esc(k.telefon)}</a>` : ""}
+        ${k.phone ? `<a href="tel:${esc(k.phone.replace(/[^+\d]/g, ""))}">☎ ${esc(k.phone)}</a>` : ""}
         ${k.email ? `<a href="mailto:${esc(k.email)}">✉ E-Mail</a>` : ""}
         ${web ? `<a href="${esc(web)}" target="_blank" rel="noopener nofollow">🌐 Website</a>` : ""}
       </div></article>`;

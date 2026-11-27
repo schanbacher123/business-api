@@ -4,9 +4,11 @@ Kleiner Python-Client fuer die ainea Betriebe-API.
     from betriebe_api import BetriebeAPI, OrtMehrdeutig, LimitErreicht
     api = BetriebeAPI()
     for b in api.suche("Dachdecker", "Regensburg", anzahl=5):
-        print(b["name"], b["entfernung_km"], b.get("telefon"))
+        print(b["name"], b["distance_km"], b.get("phone"))
     for b in api.finde("SPL Rechtsanwaelte"):          # Suche nach Firmenname
-        print(b["name"], b.get("telefon"), b.get("email"))
+        print(b["name"], b.get("phone"), b.get("email"))
+
+Die API-Antworten haben englische Feldnamen (businesses, distance_km, phone, address ...).
 """
 import os
 import time
@@ -23,11 +25,11 @@ class BetriebeAPIFehler(Exception):
 class OrtMehrdeutig(BetriebeAPIFehler):
     def __init__(self, meldung, kandidaten):
         super().__init__(meldung)
-        self.kandidaten = kandidaten                 # Liste von dicts mit "angabe"
+        self.kandidaten = kandidaten                 # Liste von dicts mit "location_query"
 
     @property
     def angaben(self):
-        return [k["angabe"] for k in self.kandidaten]
+        return [k["location_query"] for k in self.kandidaten]
 
 
 class LimitErreicht(BetriebeAPIFehler):
@@ -53,41 +55,41 @@ class BetriebeAPI:
             self.verbleibend = int(r.headers["X-RateLimit-Remaining"])
         daten = r.json()
         if r.status_code == 429:
-            raise LimitErreicht(daten.get("fehler", "Limit erreicht"), int(r.headers.get("Retry-After", 60)))
+            raise LimitErreicht(daten.get("error", "Rate limit reached"), int(r.headers.get("Retry-After", 60)))
         r.raise_for_status()
-        if "kandidaten" in daten:
-            raise OrtMehrdeutig(daten["fehler"], daten["kandidaten"])
-        if "fehler" in daten:
-            raise BetriebeAPIFehler(daten["fehler"])
+        if "candidates" in daten:
+            raise OrtMehrdeutig(daten["error"], daten["candidates"])
+        if "error" in daten:
+            raise BetriebeAPIFehler(daten["error"])
         return daten
 
     def suche(self, taetigkeit, ort=None, *, anzahl=1, umkreis_km=30, land=None, lat=None, lon=None,
               ganze_antwort=False):
-        params = {"taetigkeit": taetigkeit, "anzahl": anzahl, "umkreis_km": umkreis_km}
+        params = {"activity": taetigkeit, "limit": anzahl, "radius_km": umkreis_km}
         if ort:
-            params["ort"] = ort
+            params["location"] = ort
         if land:
-            params["land"] = land
+            params["country"] = land
         if lat is not None and lon is not None:
             params.update(lat=lat, lon=lon)
-        daten = self._get("/suche", params)
-        return daten if ganze_antwort else daten["betriebe"]
+        daten = self._get("/search", params)
+        return daten if ganze_antwort else daten["businesses"]
 
     def finde(self, name, ort=None, *, anzahl=3, land=None, ganze_antwort=False):
         """Bestimmten Betrieb ueber Namen oder Website finden, z.B. finde("SPL Rechtsanwaelte", "Stuttgart")."""
-        params = {"name": name, "anzahl": anzahl}
+        params = {"name": name, "limit": anzahl}
         if ort:
-            params["ort"] = ort
+            params["location"] = ort
         if land:
-            params["land"] = land
-        daten = self._get("/firma", params)
-        return daten if ganze_antwort else daten["betriebe"]
+            params["country"] = land
+        daten = self._get("/company", params)
+        return daten if ganze_antwort else daten["businesses"]
 
     def details(self, betrieb_id):
-        return self._get(f"/betrieb/{betrieb_id}")
+        return self._get(f"/business/{betrieb_id}")
 
     def kategorien(self):
-        return [t["name"] for t in self._get("/kategorien")["taetigkeiten"]]
+        return [t["name"] for t in self._get("/categories")["activities"]]
 
     def suche_mit_warten(self, *args, max_warten_s=120, **kwargs):
         """Wie suche(), wartet aber bei kurzem Limit (z.B. 3/Minute) automatisch."""

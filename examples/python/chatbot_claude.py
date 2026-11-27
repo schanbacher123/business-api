@@ -17,45 +17,45 @@ API = "https://api.ainea.org"
 MODELL = "claude-sonnet-5-5"
 
 WERKZEUGE = [
-    {"name": "suche_betriebe",
-     "description": ("Sucht Handwerker, Ärzte, Anwälte und andere Dienstleister im Umkreis eines Ortes "
-                     "(Europa, Nordamerika). Liefert Adresse, Telefon, E-Mail, Website. Ist der Ort "
-                     "mehrdeutig, kommen 'kandidaten' zurück - dann den Nutzer fragen."),
+    {"name": "search_businesses",
+     "description": ("Finds tradespeople, doctors, lawyers and other service providers near a location "
+                     "(Europe, North America). Returns address, phone, email, website. If the location is "
+                     "ambiguous, 'candidates' are returned - then ask the user."),
      "input_schema": {"type": "object", "properties": {
-         "taetigkeit": {"type": "string", "description": "z.B. Klempner, Fachanwalt Mietrecht, plumber"},
-         "ort": {"type": "string", "description": "Ort, Stadtteil oder PLZ, ggf. mit Land, z.B. 'Paris, FR'"},
-         "anzahl": {"type": "integer", "minimum": 1, "maximum": 10, "description": "Standard 3"},
-         "umkreis_km": {"type": "number", "minimum": 1, "maximum": 100}},
-         "required": ["taetigkeit", "ort"]}},
-    {"name": "finde_betrieb",
-     "description": ("Findet einen bestimmten Betrieb über seinen Namen oder seine Website und liefert Telefon, "
-                     "E-Mail, Adresse. Für Fragen wie 'Wie erreiche ich die Firma XY?'."),
+         "activity": {"type": "string", "description": "e.g. plumber, tenancy lawyer, Klempner"},
+         "location": {"type": "string", "description": "place, district or postcode, optionally with country, e.g. 'Paris, FR'"},
+         "limit": {"type": "integer", "minimum": 1, "maximum": 10, "description": "default 3"},
+         "radius_km": {"type": "number", "minimum": 1, "maximum": 100}},
+         "required": ["activity", "location"]}},
+    {"name": "find_company",
+     "description": ("Finds a specific business by its name or website and returns phone, email, address. "
+                     "For questions like 'How do I contact company XY?'."),
      "input_schema": {"type": "object", "properties": {
-         "name": {"type": "string", "description": "Firmenname (auch Teile) oder Domain, z.B. firma.de"},
-         "ort": {"type": "string", "description": "optional: Ort zur Eingrenzung"}},
+         "name": {"type": "string", "description": "company name (also partial) or domain, e.g. company.com"},
+         "location": {"type": "string", "description": "optional: place to narrow down"}},
          "required": ["name"]}},
-    {"name": "kategorien",
-     "description": "Liste der suchbaren Tätigkeiten.",
+    {"name": "list_categories",
+     "description": "List of searchable activities.",
      "input_schema": {"type": "object", "properties": {}}},
 ]
 
-SYSTEM = ("Du hilfst Menschen, passende Betriebe zu finden. Nutze suche_betriebe für konkrete Suchen. "
-          "Nenne Name, Entfernung, Telefon und Website. Weise darauf hin, dass die Sortierung keine "
-          "Qualitätsbewertung ist.")
+SYSTEM = ("Du hilfst Menschen, passende Betriebe zu finden. Nutze search_businesses für konkrete Suchen und "
+          "find_company, wenn nach einer bestimmten Firma gefragt wird. Nenne Name, Entfernung, Telefon und "
+          "Website. Weise darauf hin, dass die Sortierung keine Qualitätsbewertung ist.")
 
 
 def werkzeug_ausfuehren(name, eingabe):
     try:
-        if name == "suche_betriebe":
-            params = {"anzahl": 3, **eingabe}
-            r = requests.get(f"{API}/suche", params=params, timeout=15)
-        elif name == "finde_betrieb":
-            r = requests.get(f"{API}/firma", params=eingabe, timeout=15)
+        if name == "search_businesses":
+            params = {"limit": 3, **eingabe}
+            r = requests.get(f"{API}/search", params=params, timeout=15)
+        elif name == "find_company":
+            r = requests.get(f"{API}/company", params=eingabe, timeout=15)
         else:
-            r = requests.get(f"{API}/kategorien", timeout=15)
+            r = requests.get(f"{API}/categories", timeout=15)
         return r.json()
     except requests.RequestException as e:
-        return {"fehler": f"API nicht erreichbar: {e}"}
+        return {"error": f"API not reachable: {e}"}
 
 
 def main():
