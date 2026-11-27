@@ -5,6 +5,8 @@ Kleiner Python-Client fuer die ainea Betriebe-API.
     api = BetriebeAPI()
     for b in api.suche("Dachdecker", "Regensburg", anzahl=5):
         print(b["name"], b["entfernung_km"], b.get("telefon"))
+    for b in api.finde("SPL Rechtsanwaelte"):          # Suche nach Firmenname
+        print(b["name"], b.get("telefon"), b.get("email"))
 """
 import os
 import time
@@ -69,6 +71,16 @@ class BetriebeAPI:
         if lat is not None and lon is not None:
             params.update(lat=lat, lon=lon)
         daten = self._get("/suche", params)
+        return daten if ganze_antwort else daten["betriebe"]
+
+    def finde(self, name, ort=None, *, anzahl=3, land=None, ganze_antwort=False):
+        """Bestimmten Betrieb ueber Namen oder Website finden, z.B. finde("SPL Rechtsanwaelte", "Stuttgart")."""
+        params = {"name": name, "anzahl": anzahl}
+        if ort:
+            params["ort"] = ort
+        if land:
+            params["land"] = land
+        daten = self._get("/firma", params)
         return daten if ganze_antwort else daten["betriebe"]
 
     def details(self, betrieb_id):

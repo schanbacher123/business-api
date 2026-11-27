@@ -8,6 +8,7 @@ und Website, für Websites, Apps und KI-Bots.
 
 ```bash
 curl "https://api.ainea.org/suche?taetigkeit=Elektriker&ort=Regensburg"
+curl -G "https://api.ainea.org/firma" --data-urlencode "name=SPL Rechtsanwälte"
 ```
 
 Sie brauchen keinen Schlüssel und keine Registrierung. Die vollständige Dokumentation finden Sie unter **https://ainea.org/de/** (English: https://ainea.org,
@@ -53,8 +54,9 @@ python chatbot_claude.py
 | Endpunkt | Zweck |
 |---|---|
 | `GET /suche?taetigkeit=…&ort=…` | Betriebe im Umkreis. Optional: `anzahl` (1–10, Standard 1), `umkreis_km` (Standard 30), `land`, `lat`/`lon` |
+| `GET /firma?name=…` | Bestimmten Betrieb über Namen oder Website finden (optional `ort`; toleriert Tippfehler) |
 | `GET /betrieb/{id}` | Details zu einem Betrieb, inklusive Koordinaten |
-| `GET /kategorien` | die 59 suchbaren Tätigkeiten |
+| `GET /kategorien` | die 60 suchbaren Tätigkeiten |
 | `POST /mcp` | MCP-Server für Claude und andere Agenten |
 | `GET /openapi.json` | OpenAPI-Schema, z. B. für ChatGPT-GPT-Actions |
 

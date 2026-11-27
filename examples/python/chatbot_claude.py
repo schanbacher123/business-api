@@ -27,6 +27,13 @@ WERKZEUGE = [
          "anzahl": {"type": "integer", "minimum": 1, "maximum": 10, "description": "Standard 3"},
          "umkreis_km": {"type": "number", "minimum": 1, "maximum": 100}},
          "required": ["taetigkeit", "ort"]}},
+    {"name": "finde_betrieb",
+     "description": ("Findet einen bestimmten Betrieb über seinen Namen oder seine Website und liefert Telefon, "
+                     "E-Mail, Adresse. Für Fragen wie 'Wie erreiche ich die Firma XY?'."),
+     "input_schema": {"type": "object", "properties": {
+         "name": {"type": "string", "description": "Firmenname (auch Teile) oder Domain, z.B. firma.de"},
+         "ort": {"type": "string", "description": "optional: Ort zur Eingrenzung"}},
+         "required": ["name"]}},
     {"name": "kategorien",
      "description": "Liste der suchbaren Tätigkeiten.",
      "input_schema": {"type": "object", "properties": {}}},
@@ -42,6 +49,8 @@ def werkzeug_ausfuehren(name, eingabe):
         if name == "suche_betriebe":
             params = {"anzahl": 3, **eingabe}
             r = requests.get(f"{API}/suche", params=params, timeout=15)
+        elif name == "finde_betrieb":
+            r = requests.get(f"{API}/firma", params=eingabe, timeout=15)
         else:
             r = requests.get(f"{API}/kategorien", timeout=15)
         return r.json()

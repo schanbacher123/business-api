@@ -9,6 +9,7 @@ const RECHTSGEBIETE = {
   "Anwalt Arbeitsrecht": "Arbeitsrecht (Kündigung, Abfindung)",
   "Anwalt Familienrecht / Scheidung": "Familienrecht & Scheidung",
   "Anwalt Mietrecht": "Mietrecht",
+  "Anwalt Bau- & Energierecht": "Bau- & Energierecht (Solar, Wärmepumpe)",
   "Anwalt Erbrecht": "Erbrecht & Testament",
   "Anwalt Strafrecht": "Strafrecht",
   "Anwalt Verkehrsrecht": "Verkehrsrecht (Unfall, Bußgeld)",

@@ -21,6 +21,16 @@ export async function suche(taetigkeit, ort, { anzahl = 1, umkreisKm = 30, apiKe
   return { ...daten, verbleibend: r.headers.get("X-RateLimit-Remaining") };
 }
 
+// Bestimmten Betrieb ueber Namen oder Website finden
+export async function findeBetrieb(name, { ort, anzahl = 3, apiKey } = {}) {
+  const url = new URL("/firma", API);
+  url.search = new URLSearchParams({ name, anzahl, ...(ort ? { ort } : {}) });
+  const r = await fetch(url, { headers: apiKey ? { "X-API-Key": apiKey } : {} });
+  const daten = await r.json();
+  if (!r.ok || daten.fehler) throw new Error(daten.fehler ?? `HTTP ${r.status}`);
+  return daten.betriebe;   // ggf. leer, dann steht in daten.hinweis ein Tipp
+}
+
 // Direkt aufgerufen? -> Kommandozeile
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("suche.mjs")) {
   const [taetigkeit = "Elektriker", ort = "Regensburg", anzahl = "3"] = process.argv.slice(2);

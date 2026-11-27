@@ -27,7 +27,7 @@ from betriebe_api import BetriebeAPI, BetriebeAPIFehler, LimitErreicht, OrtMehrd
 
 CACHE_SEKUNDEN = 6 * 3600
 RECHTSGEBIETE = ["Anwalt Arbeitsrecht", "Anwalt Familienrecht / Scheidung", "Anwalt Mietrecht",
-                 "Anwalt Erbrecht", "Anwalt Strafrecht", "Anwalt Verkehrsrecht", "Notar"]
+                 "Anwalt Bau- & Energierecht", "Anwalt Erbrecht", "Anwalt Strafrecht", "Anwalt Verkehrsrecht", "Notar"]
 
 app = FastAPI(title="findMyLawyer Backend (Beispiel)")
 api = BetriebeAPI()

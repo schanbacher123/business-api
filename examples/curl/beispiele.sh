@@ -15,6 +15,10 @@ curl -s -G "$API/suche" --data-urlencode "taetigkeit=plumber" --data-urlencode "
 echo "== Koordinaten statt Ort (Schluesseldienst in Muenchen)"
 curl -s -G "$API/suche" --data-urlencode "taetigkeit=Schlüsseldienst" -d lat=48.137 -d lon=11.575; echo
 
+echo "== Bestimmten Betrieb ueber den Namen finden (auch Teile, Tippfehler, Domain)"
+curl -s -G "$API/firma" --data-urlencode "name=SPL Rechtsanwälte"; echo
+curl -s -G "$API/firma" --data-urlencode "name=spl-rechtsanwaelte.de"; echo
+
 echo "== Limits ansehen (Header)"
 curl -s -D - -o /dev/null "$API/suche?taetigkeit=Friseur&ort=Wien" | grep -i -E "ratelimit|retry-after"
 
